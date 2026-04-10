@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Northerner — Email Marketing Accelerator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --dark: #10132C;
+            --light: #FFFFFF;
+            --dark-gray: #7E83A0;
+            --light-gray: #DADCF1;
+            --blue: #3F4AAF;
+            --green: #6EF76E;
+            --orange: #FF5A31;
+            --surface: #F7F7FB;
+            --border: #E8E8F0;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+        .header {
+            padding: 14px 48px;
+            display: flex; justify-content: space-between; align-items: center;
+            border-bottom: 1px solid var(--border);
+            position: sticky; top: 0; z-index: 100; background: var(--light);
+        }
+        .header-brand {
+            font-family: 'Golos Text', sans-serif;
+            font-size: 11px; text-transform: uppercase;
+            letter-spacing: 2.5px; color: var(--blue); font-weight: 700;
+        }
+        .header-meta { font-size: 12px; color: var(--dark-gray); }
+        .hero {
+            background: var(--dark); padding: 48px 48px 40px; text-align: center;
+        }
+        .hero .badge {
+            display: inline-block; padding: 5px 16px;
+            background: rgba(110,247,110,0.1); border: 1px solid rgba(110,247,110,0.25);
+            border-radius: 100px; font-family: 'Golos Text', sans-serif;
+            font-size: 10px; text-transform: uppercase; letter-spacing: 2px;
+            color: var(--green); font-weight: 700; margin-bottom: 20px;
+        }
+        .hero h1 {
+            font-family: 'Golos Text', sans-serif; font-size: 36px; font-weight: 800;
+            line-height: 1.15; color: var(--light); max-width: 650px; margin: 0 auto 12px;
+        }
+        .hero h1 span { color: var(--green); }
+        .hero p { font-size: 15px; color: var(--dark-gray); max-width: 480px; margin: 0 auto; }
+        .container { max-width: 1060px; margin: 0 auto; padding: 0 48px; }
+        .section { padding: 56px 0; }
+        .overline {
+            font-family: 'Golos Text', sans-serif; font-size: 11px; text-transform: uppercase;
+            letter-spacing: 2.5px; color: var(--blue); font-weight: 700; margin-bottom: 6px;
+        }
+        h2 { font-family: 'Golos Text', sans-serif; font-size: 28px; font-weight: 700; margin-bottom: 8px; }
+        .subtitle { font-size: 14px; color: var(--dark-gray); max-width: 560px; }
+        .divider { border: none; border-top: 1px solid var(--border); }
+
+        /* Tabs */
+        .tabs { margin: 32px 0 0; }
+        .tab-nav { display: flex; gap: 0; border-bottom: 2px solid var(--border); }
+        .tab-btn {
+            padding: 12px 24px; font-family: 'Golos Text', sans-serif;
+            font-size: 13px; font-weight: 600; color: var(--dark-gray);
+            background: none; border: none; cursor: pointer; position: relative; transition: color 0.2s;
+        }
+        .tab-btn:hover { color: var(--dark); }
+        .tab-btn.active { color: var(--blue); }
+        .tab-btn.active::after {
+            content: ''; position: absolute; bottom: -2px; left: 0; right: 0;
+            height: 2px; background: var(--blue);
+        }
+        .tab-btn .tab-roi {
+            font-family: 'Inter', sans-serif; font-size: 10px; font-weight: 600;
+            color: var(--green); margin-top: 2px;
+            background: rgba(110,247,110,0.08); padding: 1px 6px; border-radius: 100px;
+            display: inline-block;
+        }
+        .tab-btn .tab-roi.red { color: var(--orange); background: rgba(255,90,49,0.08); }
+        .tab-panel { display: none; padding: 32px 0; }
+        .tab-panel.active { display: block; }
+
+        /* Email comparison with phone mockups */
+        .email-vs { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; }
+        .email-col { display: flex; flex-direction: column; align-items: center; }
+        .email-label {
+            display: flex; align-items: center; gap: 8px; margin-bottom: 16px;
+            width: 100%; justify-content: center;
+        }
+        .pill { padding: 3px 10px; border-radius: 100px; font-size: 10px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; }
+        .pill-red { background: rgba(255,90,49,0.08); color: var(--orange); }
+        .pill-green { background: rgba(63,74,175,0.08); color: var(--blue); }
+        .email-label span:nth-child(2) { font-size: 12px; color: var(--dark-gray); }
+
+        /* iPhone mockup */
+        .phone-mockup {
+            width: 320px;
+            background: #000;
+            border-radius: 40px;
+            padding: 14px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15), 0 0 0 1px rgba(0,0,0,0.08);
+            position: relative;
+        }
+        .phone-mockup::before {
+            content: '';
+            position: absolute; top: 10px; left: 50%; transform: translateX(-50%);
+            width: 100px; height: 28px;
+            background: #000; border-radius: 20px;
+            z-index: 10;
+        }
+        .phone-screen {
+            background: var(--light);
+            border-radius: 28px;
+            overflow: hidden;
+            position: relative;
+        }
+        .phone-status-bar {
+            height: 44px; background: var(--light);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 14px; font-weight: 600; color: var(--dark);
+            padding-top: 16px;
+        }
+        .phone-screen img {
+            width: 100%; display: block;
+        }
+        .phone-scroll-container {
+            max-height: 540px;
+            overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: var(--light-gray) transparent;
+        }
+        .phone-scroll-container::-webkit-scrollbar { width: 3px; }
+        .phone-scroll-container::-webkit-scrollbar-track { background: transparent; }
+        .phone-scroll-container::-webkit-scrollbar-thumb { background: var(--light-gray); border-radius: 3px; }
+        /*
+         * Email iframe scaling: emails are 640px wide, phone screen is ~292px.
+         * We render the iframe at 640px and use CSS zoom (supported in all modern browsers)
+         * to shrink it to fit. Unlike transform:scale, zoom affects layout flow so
+         * scrolling works naturally.
+         */
+        .phone-scroll-container iframe {
+            width: 640px;
+            border: none;
+            display: block;
+            zoom: 0.456;
+        }
+
+        /* Placeholder for missing emails */
+        .phone-placeholder {
+            height: 540px; display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            padding: 32px; text-align: center;
+        }
+        .phone-placeholder .icon { font-size: 48px; opacity: 0.15; margin-bottom: 16px; }
+        .phone-placeholder .title { font-size: 14px; font-weight: 600; color: var(--dark-gray); }
+        .phone-placeholder p { font-size: 12px; color: var(--dark-gray); margin-top: 8px; max-width: 220px; line-height: 1.5; }
+        .phone-placeholder .stats {
+            margin-top: 16px; display: flex; gap: 20px; font-size: 18px; font-weight: 800;
+        }
+        .phone-placeholder .stats > div { color: var(--orange); }
+        .phone-placeholder .stats .stat-label {
+            font-size: 9px; font-weight: 400; color: var(--dark-gray); display: block;
+        }
+
+        /* Open link below phone */
+        .phone-open-link {
+            margin-top: 12px; font-size: 11px; font-weight: 600; color: var(--blue);
+            text-decoration: none; border: 1px solid var(--border); border-radius: 4px;
+            padding: 5px 14px; display: inline-block; transition: background 0.15s;
+        }
+        .phone-open-link:hover { background: var(--surface); }
+
+        /* Insight bar below comparison */
+        .tab-insight {
+            display: grid; grid-template-columns: auto 1fr auto; gap: 16px; align-items: center;
+            padding: 16px 20px; margin-top: 24px; background: var(--surface);
+            border: 1px solid var(--border); border-radius: 2px; font-size: 13px;
+        }
+        .tab-insight .metric { font-family: 'Golos Text', sans-serif; font-size: 20px; font-weight: 800; }
+        .tab-insight .metric.orange { color: var(--orange); }
+        .tab-insight .desc { color: #555; }
+        .tab-insight .action { font-size: 12px; font-weight: 600; color: var(--blue); white-space: nowrap; }
+
+        /* Personalization showcase — visual persona cards */
+        .persona-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 32px; }
+        .persona-card {
+            background: var(--surface); border: 2px solid var(--border);
+            border-radius: 8px; padding: 20px 12px 16px; cursor: pointer;
+            text-align: center; transition: all 0.2s; position: relative;
+            min-width: 0;
+        }
+        .persona-card:hover { border-color: var(--light-gray); }
+        .persona-card.active { border-color: var(--blue); background: var(--light); box-shadow: 0 2px 12px rgba(63,74,175,0.08); }
+        .persona-photo {
+            width: 72px; height: 72px; border-radius: 50%; margin: 0 auto 10px;
+            overflow: hidden; border: 3px solid var(--light);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .persona-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .persona-card .persona-name {
+            font-family: 'Golos Text', sans-serif; font-size: 13px; font-weight: 700; color: var(--dark);
+        }
+        .persona-card.active .persona-name { color: var(--blue); }
+        .persona-card .persona-stat {
+            font-family: 'Golos Text', sans-serif; font-size: 16px; font-weight: 800;
+            margin-top: 6px;
+        }
+        .persona-card .persona-stat-label { font-size: 9px; color: var(--dark-gray); margin-top: 1px; }
+        .persona-card .persona-desc { font-size: 10px; color: var(--dark-gray); margin-top: 6px; line-height: 1.4; }
+
+        /* Persona detail panel */
+        .persona-detail {
+            display: none; margin-top: 24px;
+            border: 1px solid var(--border); border-radius: 8px;
+            background: var(--light); overflow: hidden;
+        }
+        .persona-detail.active { display: block; }
+        .persona-detail-header {
+            background: var(--dark); padding: 20px 28px;
+            display: flex; align-items: center; gap: 20px;
+        }
+        .persona-detail-photo {
+            width: 48px; height: 48px; border-radius: 50%; flex-shrink: 0;
+            overflow: hidden; border: 2px solid rgba(255,255,255,0.2);
+        }
+        .persona-detail-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .persona-detail-info { flex: 1; }
+        .persona-detail-name {
+            font-family: 'Golos Text', sans-serif; font-size: 18px; font-weight: 700; color: var(--light);
+        }
+        .persona-detail-desc { font-size: 12px; color: var(--dark-gray); margin-top: 2px; }
+
+        /* Timeline visualization */
+        .persona-timeline {
+            padding: 28px 28px 20px; border-bottom: 1px solid var(--border);
+        }
+        .timeline-label {
+            font-family: 'Golos Text', sans-serif; font-size: 10px; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 1.5px; color: var(--dark-gray); margin-bottom: 24px;
+        }
+        .timeline-track {
+            position: relative; display: flex; justify-content: space-between;
+            padding: 0 20px;
+        }
+        /* Horizontal connecting line */
+        .timeline-track::before {
+            content: ''; position: absolute;
+            top: 16px; left: 36px; right: 36px;
+            height: 3px; background: var(--light-gray); border-radius: 2px; z-index: 0;
+        }
+        /* Progress fill on the line */
+        .timeline-track::after {
+            content: ''; position: absolute;
+            top: 16px; left: 36px;
+            height: 3px; border-radius: 2px; z-index: 1;
+            width: 0; transition: width 0.6s ease;
+        }
+        .timeline-track.progress-1::after { width: 0%; background: var(--blue); }
+        .timeline-track.progress-2::after { width: 25%; background: var(--blue); }
+        .timeline-track.progress-3::after { width: 50%; background: var(--blue); }
+        .timeline-track.progress-4::after { width: 75%; background: var(--blue); }
+        .timeline-track.progress-5::after { width: calc(100% - 72px); background: var(--blue); }
+        .timeline-node {
+            display: flex; flex-direction: column; align-items: center;
+            position: relative; z-index: 2; cursor: pointer;
+            flex: 1; max-width: 160px;
+        }
+        .timeline-dot {
+            width: 32px; height: 32px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 13px; font-weight: 700; color: var(--light);
+            transition: all 0.25s; border: 3px solid var(--light);
+            box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+        }
+        .timeline-node:hover .timeline-dot { transform: scale(1.15); }
+        .timeline-node.active .timeline-dot {
+            transform: scale(1.2);
+            box-shadow: 0 2px 12px rgba(63,74,175,0.25);
+        }
+        .dot-welcome { background: var(--blue); }
+        .dot-browse { background: #34A0A4; }
+        .dot-post { background: #2a9d2a; }
+        .dot-winback { background: #7c3aed; }
+        .dot-campaign { background: var(--dark-gray); }
+        .dot-subscribe { background: #e6a200; }
+        .timeline-time {
+            font-size: 9px; font-weight: 600; color: var(--dark-gray);
+            margin-top: 8px; text-transform: uppercase; letter-spacing: 0.5px;
+        }
+        .timeline-title {
+            font-size: 11px; font-weight: 600; color: var(--dark);
+            margin-top: 4px; text-align: center; line-height: 1.3;
+        }
+
+        /* Expanded detail card below timeline */
+        .timeline-detail-card {
+            margin-top: 20px; padding: 16px 20px;
+            background: var(--surface); border-radius: 6px;
+            border-left: 3px solid var(--blue);
+            display: none; animation: fadeSlideIn 0.25s ease;
+        }
+        .timeline-detail-card.active { display: block; }
+        @keyframes fadeSlideIn {
+            from { opacity: 0; transform: translateY(-6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .timeline-detail-card .tdc-flow {
+            font-family: 'Golos Text', sans-serif; font-size: 11px; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 0.5px; color: var(--dark-gray); margin-bottom: 6px;
+        }
+        .timeline-detail-card .tdc-text { font-size: 13px; color: var(--dark); line-height: 1.6; }
+        .timeline-detail-card .tdc-text strong { color: var(--blue); }
+        .timeline-detail-card .tdc-products {
+            display: flex; gap: 10px; margin-top: 12px;
+        }
+        .timeline-detail-card .tdc-product {
+            display: flex; align-items: center; gap: 8px; background: var(--light);
+            border-radius: 6px; padding: 8px 12px;
+        }
+        .timeline-detail-card .tdc-product img { width: 32px; height: 32px; object-fit: contain; }
+        .timeline-detail-card .tdc-product-name { font-size: 11px; font-weight: 600; color: var(--dark); }
+        .timeline-detail-card .tdc-product-why { font-size: 9px; color: var(--dark-gray); }
+
+        /* Product recs strip */
+        .persona-products {
+            padding: 16px 28px 20px; border-top: 1px solid var(--border);
+            display: flex; gap: 12px;
+        }
+        .persona-product {
+            display: flex; align-items: center; gap: 10px; background: var(--surface);
+            border-radius: 6px; padding: 10px 14px; flex: 1;
+        }
+        .persona-product img { width: 40px; height: 40px; object-fit: contain; }
+        .persona-product .pp-name { font-size: 12px; font-weight: 600; color: var(--dark); }
+        .persona-product .pp-why { font-size: 10px; color: var(--dark-gray); }
+
+        @media (max-width: 768px) {
+            .email-vs { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 24px; }
+            .container { padding: 0 20px; }
+            .persona-grid { grid-template-columns: repeat(2, 1fr); }
+            .phone-mockup { width: 280px; }
+            .timeline-track { flex-wrap: wrap; gap: 16px; justify-content: center; }
+            .timeline-track::before, .timeline-track::after { display: none; }
+            .tdc-products { flex-wrap: wrap; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+    <div class="header-brand">scandiweb &middot; Email Accelerator</div>
+    <div class="header-meta">Prepared for Northerner US &middot; April 2026</div>
+</div>
+
+<!-- HERO (slim) -->
+<div class="hero">
+    <div class="badge">Interactive Preview</div>
+    <h1>What your emails <span>could</span> look like</h1>
+    <p>Real templates built with your products, branding, and customer data. Click through the personas and flows below.</p>
+</div>
+
+<!-- TABBED EMAIL TRANSFORMATION -->
+<div class="section">
+    <div class="container">
+        <div class="overline">The transformation</div>
+        <h2>Current emails vs. proposed</h2>
+        <p class="subtitle">Click each flow to see the before and after side by side.</p>
+
+        <div class="tabs">
+            <div class="tab-nav">
+                <button class="tab-btn active" onclick="showTab('welcome')">
+                    Welcome
+                    <span class="tab-roi red">0.7% CVR</span>
+                </button>
+                <button class="tab-btn" onclick="showTab('browse')">
+                    Browse Abandon
+                    <span class="tab-roi red">Missing</span>
+                </button>
+                <button class="tab-btn" onclick="showTab('postpurchase')">
+                    Post-Purchase
+                    <span class="tab-roi red">0.2% CVR</span>
+                </button>
+                <button class="tab-btn" onclick="showTab('winback')">
+                    Win-Back
+                    <span class="tab-roi red">0.4% CVR</span>
+                </button>
+            </div>
+
+            <!-- WELCOME TAB -->
+            <div class="tab-panel active" id="tab-welcome">
+                <div class="email-vs">
+                    <div class="email-col">
+                        <div class="email-label">
+                            <span class="pill pill-red">Current</span>
+                            <span>Plain text, no products, no brand</span>
+                        </div>
+                        <div class="phone-mockup">
+                            <div class="phone-screen">
+                                <div class="phone-status-bar">9:41</div>
+                                <div class="phone-scroll-container">
+                                    <img src="emails/current-welcome-northerner.jpg" alt="Current welcome email">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="email-col">
+                        <div class="email-label">
+                            <span class="pill pill-green">Proposed</span>
+                            <span>Bestseller social proof + Discovery Pack</span>
+                        </div>
+                        <div class="phone-mockup">
+                            <div class="phone-screen">
+                                <div class="phone-status-bar">9:41</div>
+                                <div class="phone-scroll-container">
+                                    <iframe src="emails/welcome-northerner.html" style="height: 2400px;"></iframe>
+                                </div>
+                            </div>
+                        </div>
+                        <a href="emails/welcome-northerner.html" target="_blank" class="phone-open-link">Open full email &nearr;</a>
+                    </div>
+                </div>
+                <div class="tab-insight">
+                    <div class="metric orange">0.7% &rarr; 3%+</div>
+                    <div class="desc">Welcome flow at 0.7% CVR with $0.56 RPR across 19K recipients. With bestseller showcases, product imagery, and proper discount presentation, benchmark suggests 3-4% CVR is achievable. <strong>+$120-200K / yr</strong></div>
+                    <div class="action">+$120-200K / yr</div>
+                </div>
+            </div>
+
+            <!-- BROWSE ABANDONMENT TAB -->
+            <div class="tab-panel" id="tab-browse">
+                <div class="email-vs">
+                    <div class="email-col">
+                        <div class="email-label">
+                            <span class="pill pill-red">Current</span>
+                            <span>This flow does not exist</span>
+                        </div>
+                        <div class="phone-mockup">
+                            <div class="phone-screen">
+                                <div class="phone-status-bar">9:41</div>
+                                <div class="phone-placeholder">
+                                    <div class="icon">&#128065;</div>
+                                    <div class="title">No browse abandonment flow</div>
+                                    <p>Customers browse and leave with zero follow-up. Your cart flow proves intent-based emails work at 4.5% CVR.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="email-col">
+                        <div class="email-label">
+                            <span class="pill pill-green">Proposed</span>
+                            <span>Viewed product + cross-brand alternatives</span>
+                        </div>
+                        <div class="phone-mockup">
+                            <div class="phone-screen">
+                                <div class="phone-status-bar">9:41</div>
+                                <div class="phone-scroll-container">
+                                    <iframe src="emails/browse-abandonment-northerner.html" style="height: 2000px;"></iframe>
+                                </div>
+                            </div>
+                        </div>
+                        <a href="emails/browse-abandonment-northerner.html" target="_blank" class="phone-open-link">Open full email &nearr;</a>
+                    </div>
+                </div>
+                <div class="tab-insight">
+                    <div class="metric orange">$0 &rarr; $20K+/qtr</div>
+                    <div class="desc">Browse abandonment is missing entirely. Industry benchmark: 1-3% CVR. With your traffic volume and cart abandon proving 4.5% CVR, conservative projections show <strong>$20-40K net-new quarterly revenue</strong>.</div>
+                    <div class="action">+$80-160K / yr</div>
+                </div>
+            </div>
+
+            <!-- POST-PURCHASE TAB -->
+            <div class="tab-panel" id="tab-postpurchase">
+                <div class="email-vs">
+                    <div class="email-col">
+                        <div class="email-label">
+                            <span class="pill pill-red">Current</span>
+                            <span>0.2% CVR, no cross-sell</span>
+                        </div>
+                        <div class="phone-mockup">
+                            <div class="phone-screen">
+                                <div class="phone-status-bar">9:41</div>
+                                <div class="phone-placeholder">
+                                    <div class="icon">&#128230;</div>
+                                    <div class="title">No real post-purchase flow</div>
+                                    <p>"Repeat Purchase Thanks" converts at 0.2% with $0.11 RPR. No cross-sell, no subscription, no loyalty.</p>
+                                    <div class="stats">
+                                        <div>0.2% <span class="stat-label">CVR</span></div>
+                                        <div>$0.11 <span class="stat-label">RPR</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="email-col">
+                        <div class="email-label">
+                            <span class="pill pill-green">Proposed</span>
+                            <span>Cross-sell + subscription + loyalty</span>
+                        </div>
+                        <div class="phone-mockup">
+                            <div class="phone-screen">
+                                <div class="phone-status-bar">9:41</div>
+                                <div class="phone-scroll-container">
+                                    <iframe src="emails/post-purchase-northerner.html" style="height: 2200px;"></iframe>
+                                </div>
+                            </div>
+                        </div>
+                        <a href="emails/post-purchase-northerner.html" target="_blank" class="phone-open-link">Open full email &nearr;</a>
+                    </div>
+                </div>
+                <div class="tab-insight">
+                    <div class="metric orange">$0.11 &rarr; $1.50+</div>
+                    <div class="desc">Current post-purchase generates $0.11 RPR. With personalized cross-sell, subscription nudge, and loyalty points — benchmark RPR of $1-2 across ~20K quarterly recipients.</div>
+                    <div class="action">+$80-160K / yr</div>
+                </div>
+            </div>
+
+            <!-- WIN-BACK TAB -->
+            <div class="tab-panel" id="tab-winback">
+                <div class="email-vs">
+                    <div class="email-col">
+                        <div class="email-label">
+                            <span class="pill pill-red">Current</span>
+                            <span>10 emails, 0.4% CVR</span>
+                        </div>
+                        <div class="phone-mockup">
+                            <div class="phone-screen">
+                                <div class="phone-status-bar">9:41</div>
+                                <div class="phone-placeholder">
+                                    <div class="icon">&#128308;</div>
+                                    <div class="title">Win-back is underperforming</div>
+                                    <p>16K recipients enter a 10-email series. Same plain template. No incentive, no reorder shortcut.</p>
+                                    <div class="stats">
+                                        <div>0.4% <span class="stat-label">CVR</span></div>
+                                        <div>$0.56 <span class="stat-label">RPR</span></div>
+                                        <div>10 <span class="stat-label">emails</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="email-col">
+                        <div class="email-label">
+                            <span class="pill pill-green">Proposed</span>
+                            <span>Reorder + new arrivals + 15% incentive</span>
+                        </div>
+                        <div class="phone-mockup">
+                            <div class="phone-screen">
+                                <div class="phone-status-bar">9:41</div>
+                                <div class="phone-scroll-container">
+                                    <iframe src="emails/winback-northerner.html" style="height: 2400px;"></iframe>
+                                </div>
+                            </div>
+                        </div>
+                        <a href="emails/winback-northerner.html" target="_blank" class="phone-open-link">Open full email &nearr;</a>
+                    </div>
+                </div>
+                <div class="tab-insight">
+                    <div class="metric orange">0.4% &rarr; 2%+</div>
+                    <div class="desc">Tighter 3-email series with discount incentive, personalized reorder block, "new since you left" showcase, and subscription CTA. 16K quarterly recipients at 2% CVR.</div>
+                    <div class="action">+$60-120K / yr</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<hr class="divider">
+
+<!-- PERSONALIZATION SHOWCASE -->
+<div class="section">
+    <div class="container">
+        <div class="overline">Personalization engine</div>
+        <h2>One template, different content per customer</h2>
+        <p class="subtitle">Every email adapts based on who's receiving it. Click a persona to see their journey and how content changes.</p>
+
+        <!-- Persona selector cards -->
+        <div class="persona-grid">
+            <div class="persona-card active" onclick="showPersona('loyalist')">
+                <div class="persona-photo">
+                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="ZYN Loyalist">
+                </div>
+                <div class="persona-name">The ZYN Loyalist</div>
+                <div class="persona-stat" style="color: var(--blue);">25 cans/mo</div>
+                <div class="persona-stat-label">avg. monthly order</div>
+                <div class="persona-desc">Same 1-2 flavors, bulk pricing, subscribes</div>
+            </div>
+            <div class="persona-card" onclick="showPersona('explorer')">
+                <div class="persona-photo">
+                    <img src="https://randomuser.me/api/portraits/men/75.jpg" alt="Explorer">
+                </div>
+                <div class="persona-name">The Explorer</div>
+                <div class="persona-stat" style="color: var(--orange);">6+ brands</div>
+                <div class="persona-stat-label">tried in last 90 days</div>
+                <div class="persona-desc">Mixpacks, discovery packs, always trying new</div>
+            </div>
+            <div class="persona-card" onclick="showPersona('newcomer')">
+                <div class="persona-photo">
+                    <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Newcomer">
+                </div>
+                <div class="persona-name">The Newcomer</div>
+                <div class="persona-stat" style="color: #2a9d2a;">0 orders</div>
+                <div class="persona-stat-label">signed up, hasn't bought</div>
+                <div class="persona-desc">Needs social proof, education, trust signals</div>
+            </div>
+            <div class="persona-card" onclick="showPersona('lapsed')">
+                <div class="persona-photo">
+                    <img src="https://randomuser.me/api/portraits/men/52.jpg" alt="Lapsed Buyer">
+                </div>
+                <div class="persona-name">The Lapsed Buyer</div>
+                <div class="persona-stat" style="color: #7c3aed;">45+ days</div>
+                <div class="persona-stat-label">since last order</div>
+                <div class="persona-desc">Was regular, needs a reason to come back</div>
+            </div>
+        </div>
+
+        <!-- Loyalist detail -->
+        <div class="persona-detail active" id="persona-loyalist">
+            <div class="persona-detail-header">
+                <div class="persona-detail-photo">
+                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="">
+                </div>
+                <div class="persona-detail-info">
+                    <div class="persona-detail-name">The ZYN Loyalist</div>
+                    <div class="persona-detail-desc">25-can bulk buyer, same flavors monthly, price-sensitive on volume</div>
+                </div>
+            </div>
+            <div class="persona-timeline">
+                <div class="timeline-label">Their email journey</div>
+                <div class="timeline-track progress-1" id="track-loyalist">
+                    <div class="timeline-node active" onclick="showTimelineStep('loyalist', 0, this)">
+                        <div class="timeline-dot dot-welcome">1</div>
+                        <div class="timeline-time">Day 0</div>
+                        <div class="timeline-title">Welcome +<br>bulk pricing</div>
+                    </div>
+                    <div class="timeline-node" onclick="showTimelineStep('loyalist', 1, this)">
+                        <div class="timeline-dot dot-subscribe">2</div>
+                        <div class="timeline-time">Day 2</div>
+                        <div class="timeline-title">Subscribe<br>&amp; save</div>
+                    </div>
+                    <div class="timeline-node" onclick="showTimelineStep('loyalist', 2, this)">
+                        <div class="timeline-dot dot-post">3</div>
+                        <div class="timeline-time">Day 5</div>
+                        <div class="timeline-title">Cross-sell<br>flavors</div>
+                    </div>
+                    <div class="timeline-node" onclick="showTimelineStep('loyalist', 3, this)">
+                        <div class="timeline-dot dot-campaign">4</div>
+                        <div class="timeline-time">Ongoing</div>
+                        <div class="timeline-title">Propensity<br>newsletter</div>
+                    </div>
+                    <div class="timeline-node" onclick="showTimelineStep('loyalist', 4, this)">
+                        <div class="timeline-dot dot-post">5</div>
+                        <div class="timeline-time">Monthly</div>
+                        <div class="timeline-title">Loyalty<br>points</div>
+                    </div>
+                </div>
+                <div class="timeline-detail-card active" id="tdc-loyalist-0" style="border-left-color: var(--blue);">
+                    <div class="tdc-flow">Welcome email</div>
+                    <div class="tdc-text">Skips intro education. Leads with <strong>bulk pricing tiers</strong> and <strong>subscription setup</strong> for their browsed product. No discount needed — they already know what they want.</div>
+                </div>
+                <div class="timeline-detail-card" id="tdc-loyalist-1" style="border-left-color: #e6a200;">
+                    <div class="tdc-flow">Subscribe &amp; save</div>
+                    <div class="tdc-text"><strong>Auto-delivery setup</strong> at their preferred interval. "Your ZYN Wintergreen delivered every 30 days — never run out." Shows <strong>subscription discount</strong> vs one-time pricing.</div>
+                </div>
+                <div class="timeline-detail-card" id="tdc-loyalist-2" style="border-left-color: #2a9d2a;">
+                    <div class="tdc-flow">Post-purchase cross-sell</div>
+                    <div class="tdc-text">Shows <strong>adjacent flavors</strong> in same brand + <strong>same flavor in different brands</strong>. "Bought ZYN Wintergreen? Try ZYN Spearmint or Rogue Wintergreen."</div>
+                    <div class="tdc-products">
+                        <div class="tdc-product">
+                            <img src="https://www.northerner.com/media/catalog/product/cache/72a64ee34e2e7ff076e4ba88e37ee08d/Z/Y/ZYN-Spearmint-6mg-02.png" alt="">
+                            <div><div class="tdc-product-name">ZYN Spearmint</div><div class="tdc-product-why">Adjacent flavor</div></div>
+                        </div>
+                        <div class="tdc-product">
+                            <img src="https://www.northerner.com/media/catalog/product/cache/1d02774203f9a41dca5505c567f31cbd/R/o/Rogue-Wintergreen-6mg-01.png" alt="">
+                            <div><div class="tdc-product-name">Rogue Wintergreen</div><div class="tdc-product-why">Cross-brand</div></div>
+                        </div>
+                        <div class="tdc-product">
+                            <img src="https://www.northerner.com/media/catalog/product/cache/72a64ee34e2e7ff076e4ba88e37ee08d/Z/Y/ZYN-Cinnamon-6mg-02.png" alt="">
+                            <div><div class="tdc-product-name">ZYN Cinnamon</div><div class="tdc-product-why">Something different</div></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="timeline-detail-card" id="tdc-loyalist-3" style="border-left-color: var(--dark-gray);">
+                    <div class="tdc-flow">Propensity newsletter</div>
+                    <div class="tdc-text">Dynamic product blocks based on <strong>purchase history</strong>. Shows bulk deals, restocks of their brands, and <strong>new flavors</strong> in brands they already buy.</div>
+                </div>
+                <div class="timeline-detail-card" id="tdc-loyalist-4" style="border-left-color: #2a9d2a;">
+                    <div class="tdc-flow">Loyalty points reminder</div>
+                    <div class="tdc-text"><strong>"You have 2,400 points — that's $24 off your next order."</strong> Shows points balance, redemption tiers, and their most-purchased products to drive repeat orders.</div>
+                </div>
+            </div>
+            <div class="persona-products">
+                <div class="persona-product">
+                    <img src="https://www.northerner.com/media/catalog/product/cache/72a64ee34e2e7ff076e4ba88e37ee08d/Z/Y/ZYN-Spearmint-6mg-02.png" alt="ZYN Spearmint">
+                    <div><div class="pp-name">ZYN Spearmint 6mg</div><div class="pp-why">Same brand, adjacent flavor</div></div>
+                </div>
+                <div class="persona-product">
+                    <img src="https://www.northerner.com/media/catalog/product/cache/1d02774203f9a41dca5505c567f31cbd/R/o/Rogue-Wintergreen-6mg-01.png" alt="Rogue Wintergreen">
+                    <div><div class="pp-name">Rogue Wintergreen 6mg</div><div class="pp-why">Same flavor, new brand</div></div>
+                </div>
+                <div class="persona-product">
+                    <img src="https://www.northerner.com/media/catalog/product/cache/72a64ee34e2e7ff076e4ba88e37ee08d/Z/Y/ZYN-Cinnamon-6mg-02.png" alt="ZYN Cinnamon">
+                    <div><div class="pp-name">ZYN Cinnamon 6mg</div><div class="pp-why">Same brand, something different</div></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Explorer detail -->
+        <div class="persona-detail" id="persona-explorer">
+            <div class="persona-detail-header">
+                <div class="persona-detail-photo">
+                    <img src="https://randomuser.me/api/portraits/men/75.jpg" alt="">
+                </div>
+                <div class="persona-detail-info">
+                    <div class="persona-detail-name">The Flavor Explorer</div>
+                    <div class="persona-detail-desc">Buys Discovery Packs and mixpacks, always trying new brands</div>
+                </div>
+            </div>
+            <div class="persona-timeline">
+                <div class="timeline-label">Their email journey</div>
+                <div class="timeline-track progress-1" id="track-explorer">
+                    <div class="timeline-node active" onclick="showTimelineStep('explorer', 0, this)">
+                        <div class="timeline-dot dot-welcome">1</div>
+                        <div class="timeline-time">Day 0</div>
+                        <div class="timeline-title">Welcome +<br>Discovery Pack</div>
+                    </div>
+                    <div class="timeline-node" onclick="showTimelineStep('explorer', 1, this)">
+                        <div class="timeline-dot dot-browse">2</div>
+                        <div class="timeline-time">Day 1</div>
+                        <div class="timeline-title">Browse<br>abandon</div>
+                    </div>
+                    <div class="timeline-node" onclick="showTimelineStep('explorer', 2, this)">
+                        <div class="timeline-dot dot-post">3</div>
+                        <div class="timeline-time">Day 5</div>
+                        <div class="timeline-title">Cross-sell<br>brands</div>
+                    </div>
+                    <div class="timeline-node" onclick="showTimelineStep('explorer', 3, this)">
+                        <div class="timeline-dot dot-campaign">4</div>
+                        <div class="timeline-time">Weekly</div>
+                        <div class="timeline-title">New arrivals<br>alert</div>
+                    </div>
+                    <div class="timeline-node" onclick="showTimelineStep('explorer', 4, this)">
+                        <div class="timeline-dot dot-campaign">5</div>
+                        <div class="timeline-time">Seasonal</div>
+                        <div class="timeline-title">Seasonal<br>mixpack</div>
+                    </div>
+                </div>
+                <div class="timeline-detail-card active" id="tdc-explorer-0" style="border-left-color: var(--blue);">
+                    <div class="tdc-flow">Welcome email</div>
+                    <div class="tdc-text">Leads with <strong>Discovery Packs</strong> and <strong>Mixpacks</strong>. "10 flavors, one box — find your go-to." Emphasizes variety over commitment.</div>
+                    <div class="tdc-products">
+                        <div class="tdc-product">
+                            <img src="https://www.northerner.com/media/catalog/product/cache/1d02774203f9a41dca5505c567f31cbd/z/y/zyn_discovery_pack_6mg.jpg" alt="">
+                            <div><div class="tdc-product-name">Discovery Pack</div><div class="tdc-product-why">Try everything</div></div>
+                        </div>
+                        <div class="tdc-product">
+                            <img src="https://www.northerner.com/media/catalog/product/cache/72a64ee34e2e7ff076e4ba88e37ee08d/V/e/Velo-Plus-Wintergreen-6mg-03.png" alt="">
+                            <div><div class="tdc-product-name">VELO Wintergreen</div><div class="tdc-product-why">Cross-brand</div></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="timeline-detail-card" id="tdc-explorer-1" style="border-left-color: #34A0A4;">
+                    <div class="tdc-flow">Browse abandonment</div>
+                    <div class="tdc-text">Shows <strong>viewed product + cross-brand alternatives</strong>. "Still thinking about VELO? Here's how ZYN and Rogue compare in Wintergreen."</div>
+                </div>
+                <div class="timeline-detail-card" id="tdc-explorer-2" style="border-left-color: #2a9d2a;">
+                    <div class="tdc-flow">Post-purchase cross-sell</div>
+                    <div class="tdc-text">Shows <strong>different brands in same flavor family</strong>. "Liked VELO Wintergreen? Try On! and Rogue." Plus <strong>seasonal collections</strong> and limited editions.</div>
+                </div>
+                <div class="timeline-detail-card" id="tdc-explorer-3" style="border-left-color: var(--dark-gray);">
+                    <div class="tdc-flow">New arrivals alert</div>
+                    <div class="tdc-text">Weekly digest of <strong>new brands, flavors, and limited drops</strong>. Personalized to flavor families they've already explored.</div>
+                </div>
+                <div class="timeline-detail-card" id="tdc-explorer-4" style="border-left-color: var(--dark-gray);">
+                    <div class="tdc-flow">Seasonal mixpack</div>
+                    <div class="tdc-text">Curated seasonal collections: <strong>"Summer flavors"</strong>, <strong>"Holiday mixpack"</strong>. Pre-built variety packs that match their exploration pattern.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Newcomer detail -->
+        <div class="persona-detail" id="persona-newcomer">
+            <div class="persona-detail-header">
+                <div class="persona-detail-photo">
+                    <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="">
+                </div>
+                <div class="persona-detail-info">
+                    <div class="persona-detail-name">The Newcomer</div>
+                    <div class="persona-detail-desc">Just signed up, never purchased, needs education and trust signals</div>
+                </div>
+            </div>
+            <div class="persona-timeline">
+                <div class="timeline-label">Their email journey</div>
+                <div class="timeline-track progress-1" id="track-newcomer">
+                    <div class="timeline-node active" onclick="showTimelineStep('newcomer', 0, this)">
+                        <div class="timeline-dot dot-welcome">1</div>
+                        <div class="timeline-time">Day 0</div>
+                        <div class="timeline-title">Welcome +<br>bestsellers</div>
+                    </div>
+                    <div class="timeline-node" onclick="showTimelineStep('newcomer', 1, this)">
+                        <div class="timeline-dot dot-welcome">2</div>
+                        <div class="timeline-time">Day 2</div>
+                        <div class="timeline-title">Brand story<br>+ trust</div>
+                    </div>
+                    <div class="timeline-node" onclick="showTimelineStep('newcomer', 2, this)">
+                        <div class="timeline-dot dot-browse">3</div>
+                        <div class="timeline-time">Day 3</div>
+                        <div class="timeline-title">Browse<br>abandon</div>
+                    </div>
+                    <div class="timeline-node" onclick="showTimelineStep('newcomer', 3, this)">
+                        <div class="timeline-dot dot-welcome">4</div>
+                        <div class="timeline-time">Day 5</div>
+                        <div class="timeline-title">Discount<br>expiry</div>
+                    </div>
+                    <div class="timeline-node" onclick="showTimelineStep('newcomer', 4, this)">
+                        <div class="timeline-dot dot-winback">5</div>
+                        <div class="timeline-time">Day 14</div>
+                        <div class="timeline-title">Win-back<br>if no buy</div>
+                    </div>
+                </div>
+                <div class="timeline-detail-card active" id="tdc-newcomer-0" style="border-left-color: var(--blue);">
+                    <div class="tdc-flow">Welcome email</div>
+                    <div class="tdc-text">Leads with <strong>bestseller social proof</strong>: "Here's what 1M+ customers start with." Shows top 3 products + Discovery Pack. 20% welcome discount.</div>
+                    <div class="tdc-products">
+                        <div class="tdc-product">
+                            <img src="https://www.northerner.com/media/catalog/product/cache/72a64ee34e2e7ff076e4ba88e37ee08d/Z/Y/ZYN-Wintergreen-6mg-02.png" alt="">
+                            <div><div class="tdc-product-name">ZYN Wintergreen</div><div class="tdc-product-why">#1 bestseller</div></div>
+                        </div>
+                        <div class="tdc-product">
+                            <img src="https://www.northerner.com/media/catalog/product/cache/72a64ee34e2e7ff076e4ba88e37ee08d/Z/Y/ZYN-Mint-6mg-02.png" alt="">
+                            <div><div class="tdc-product-name">ZYN Cool Mint</div><div class="tdc-product-why">#2 bestseller</div></div>
+                        </div>
+                        <div class="tdc-product">
+                            <img src="https://www.northerner.com/media/catalog/product/cache/1d02774203f9a41dca5505c567f31cbd/z/y/zyn_discovery_pack_6mg.jpg" alt="">
+                            <div><div class="tdc-product-name">Discovery Pack</div><div class="tdc-product-why">Low-commitment</div></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="timeline-detail-card" id="tdc-newcomer-1" style="border-left-color: var(--blue);">
+                    <div class="tdc-flow">Brand story + trust</div>
+                    <div class="tdc-text"><strong>25+ years in business</strong>, Trustpilot reviews, free shipping over $X. Educational: "What are nicotine pouches?" with comparison guide.</div>
+                </div>
+                <div class="timeline-detail-card" id="tdc-newcomer-2" style="border-left-color: #34A0A4;">
+                    <div class="tdc-flow">Browse abandonment</div>
+                    <div class="tdc-text">Gentler tone: <strong>"Still exploring?"</strong> Shows viewed product with <strong>trust signals</strong> (Trustpilot, 25+ years, free returns). No hard sell.</div>
+                </div>
+                <div class="timeline-detail-card" id="tdc-newcomer-3" style="border-left-color: var(--blue);">
+                    <div class="tdc-flow">Discount expiry</div>
+                    <div class="tdc-text"><strong>"Your 20% welcome code expires soon"</strong> + bestseller grid + Discovery Pack. Creates urgency without being pushy.</div>
+                </div>
+                <div class="timeline-detail-card" id="tdc-newcomer-4" style="border-left-color: #7c3aed;">
+                    <div class="tdc-flow">Win-back if no purchase</div>
+                    <div class="tdc-text"><strong>Educational content</strong>: "What are nicotine pouches?" guide + product comparison + extended offer. Last attempt before sunset.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Lapsed detail -->
+        <div class="persona-detail" id="persona-lapsed">
+            <div class="persona-detail-header">
+                <div class="persona-detail-photo">
+                    <img src="https://randomuser.me/api/portraits/men/52.jpg" alt="">
+                </div>
+                <div class="persona-detail-info">
+                    <div class="persona-detail-name">The Lapsed Buyer</div>
+                    <div class="persona-detail-desc">Was a regular buyer, hasn't ordered in 45+ days, needs a reason to come back</div>
+                </div>
+            </div>
+            <div class="persona-timeline">
+                <div class="timeline-label">Their win-back journey</div>
+                <div class="timeline-track progress-1" id="track-lapsed">
+                    <div class="timeline-node active" onclick="showTimelineStep('lapsed', 0, this)">
+                        <div class="timeline-dot dot-winback">1</div>
+                        <div class="timeline-time">Day 45</div>
+                        <div class="timeline-title">Running low?<br>Reorder</div>
+                    </div>
+                    <div class="timeline-node" onclick="showTimelineStep('lapsed', 1, this)">
+                        <div class="timeline-dot dot-winback">2</div>
+                        <div class="timeline-time">Day 60</div>
+                        <div class="timeline-title">New products<br>+ 15% off</div>
+                    </div>
+                    <div class="timeline-node" onclick="showTimelineStep('lapsed', 2, this)">
+                        <div class="timeline-dot dot-winback">3</div>
+                        <div class="timeline-time">Day 75</div>
+                        <div class="timeline-title">Final nudge<br>+ opt-out</div>
+                    </div>
+                    <div class="timeline-node" onclick="showTimelineStep('lapsed', 3, this)">
+                        <div class="timeline-dot dot-subscribe">4</div>
+                        <div class="timeline-time">If saved</div>
+                        <div class="timeline-title">Subscribe<br>&amp; save</div>
+                    </div>
+                    <div class="timeline-node" onclick="showTimelineStep('lapsed', 4, this)">
+                        <div class="timeline-dot dot-campaign">5</div>
+                        <div class="timeline-time">Ongoing</div>
+                        <div class="timeline-title">Bulk pricing<br>alerts</div>
+                    </div>
+                </div>
+                <div class="timeline-detail-card active" id="tdc-lapsed-0" style="border-left-color: #7c3aed;">
+                    <div class="tdc-flow">Day 45 — Running low?</div>
+                    <div class="tdc-text"><strong>"Running low?"</strong> Shows their exact last order with one-click reorder button + with-discount pricing. Personalized to their last purchased products.</div>
+                    <div class="tdc-products">
+                        <div class="tdc-product">
+                            <img src="https://www.northerner.com/media/catalog/product/cache/72a64ee34e2e7ff076e4ba88e37ee08d/Z/Y/ZYN-Wintergreen-6mg-02.png" alt="">
+                            <div><div class="tdc-product-name">ZYN Wintergreen</div><div class="tdc-product-why">Last order — reorder</div></div>
+                        </div>
+                        <div class="tdc-product">
+                            <img src="https://www.northerner.com/media/catalog/product/cache/1d02774203f9a41dca5505c567f31cbd/G/r/Grizzly-Wintergreen-12mg-01_l78mvi.png" alt="">
+                            <div><div class="tdc-product-name">Grizzly Wintergreen</div><div class="tdc-product-why">New arrival</div></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="timeline-detail-card" id="tdc-lapsed-1" style="border-left-color: #7c3aed;">
+                    <div class="tdc-flow">Day 60 — New since you left</div>
+                    <div class="tdc-text"><strong>"New since your last visit"</strong> — products launched after their last order + <strong>15% comeback code</strong>. Shows what they're missing.</div>
+                </div>
+                <div class="timeline-detail-card" id="tdc-lapsed-2" style="border-left-color: #7c3aed;">
+                    <div class="tdc-flow">Day 75 — Final nudge</div>
+                    <div class="tdc-text"><strong>Final nudge</strong>: "We'll stop emailing unless you want to stay." Clean opt-out with one last offer. Protects list health and deliverability.</div>
+                </div>
+                <div class="timeline-detail-card" id="tdc-lapsed-3" style="border-left-color: #e6a200;">
+                    <div class="tdc-flow">Subscribe &amp; save</div>
+                    <div class="tdc-text">If they reorder: <strong>"Set it and forget it — your [last product] delivered on your schedule."</strong> Convert recovered buyers into subscribers.</div>
+                </div>
+                <div class="timeline-detail-card" id="tdc-lapsed-4" style="border-left-color: var(--dark-gray);">
+                    <div class="tdc-flow">Bulk pricing alerts</div>
+                    <div class="tdc-text">Once re-engaged, include in <strong>flash sale alerts</strong> and bulk pricing notifications for their preferred products.</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+function showTab(name) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + name).classList.add('active');
+    event.currentTarget.classList.add('active');
+}
+function showPersona(name) {
+    document.querySelectorAll('.persona-detail').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.persona-card').forEach(c => c.classList.remove('active'));
+    document.getElementById('persona-' + name).classList.add('active');
+    event.currentTarget.classList.add('active');
+    // Reset timeline to step 1
+    var track = document.getElementById('track-' + name);
+    if (track) {
+        track.className = 'timeline-track progress-1';
+        track.querySelectorAll('.timeline-node').forEach(function(n, i) {
+            n.classList.toggle('active', i === 0);
+        });
+    }
+    var detail = document.getElementById('persona-' + name);
+    detail.querySelectorAll('.timeline-detail-card').forEach(function(c, i) {
+        c.classList.toggle('active', i === 0);
+    });
+}
+function showTimelineStep(persona, stepIndex, nodeEl) {
+    var detail = document.getElementById('persona-' + persona);
+    // Update active node
+    detail.querySelectorAll('.timeline-node').forEach(function(n) { n.classList.remove('active'); });
+    nodeEl.classList.add('active');
+    // Update progress bar
+    var track = document.getElementById('track-' + persona);
+    track.className = 'timeline-track progress-' + (stepIndex + 1);
+    // Show detail card
+    detail.querySelectorAll('.timeline-detail-card').forEach(function(c) { c.classList.remove('active'); });
+    var card = document.getElementById('tdc-' + persona + '-' + stepIndex);
+    if (card) card.classList.add('active');
+}
+</script>
+
+</body>
+</html>
