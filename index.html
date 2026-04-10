@@ -344,14 +344,55 @@
         .persona-product .pp-why { font-size: 10px; color: var(--dark-gray); }
 
         @media (max-width: 768px) {
-            .email-vs { grid-template-columns: 1fr; }
-            .hero h1 { font-size: 24px; }
-            .container { padding: 0 20px; }
-            .persona-grid { grid-template-columns: repeat(2, 1fr); }
-            .phone-mockup { width: 280px; }
-            .timeline-track { flex-wrap: wrap; gap: 16px; justify-content: center; }
+            .header { padding: 12px 16px; }
+            .hero { padding: 32px 20px 28px; }
+            .hero h1 { font-size: 22px; line-height: 1.2; }
+            .hero p { font-size: 13px; }
+            .container { padding: 0 16px; }
+            .section { padding: 40px 0; }
+            h2 { font-size: 22px; }
+
+            /* Email comparison */
+            .email-vs { grid-template-columns: 1fr; gap: 24px; }
+            .email-col { align-items: center; }
+            .phone-mockup { width: 100%; max-width: 300px; }
+
+            /* Tabs */
+            .tab-nav { flex-wrap: wrap; }
+            .tab-btn { padding: 10px 14px; font-size: 12px; }
+            .tab-insight { grid-template-columns: 1fr; gap: 8px; text-align: center; }
+            .tab-insight .action { text-align: center; }
+
+            /* Persona cards */
+            .persona-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+            .persona-card { padding: 14px 10px 12px; }
+            .persona-photo { width: 56px; height: 56px; }
+            .persona-card .persona-name { font-size: 12px; }
+            .persona-card .persona-stat { font-size: 14px; }
+            .persona-card .persona-desc { font-size: 9px; }
+
+            /* Persona detail */
+            .persona-detail-header { padding: 16px 16px; flex-wrap: wrap; gap: 12px; }
+            .persona-detail-name { font-size: 16px; }
+            .persona-detail-desc { font-size: 11px; }
+
+            /* Timeline */
+            .persona-timeline { padding: 20px 16px 16px; }
+            .timeline-track { flex-wrap: wrap; gap: 12px; justify-content: center; padding: 0; }
             .timeline-track::before, .timeline-track::after { display: none; }
-            .tdc-products { flex-wrap: wrap; }
+            .timeline-node { max-width: 80px; }
+            .timeline-dot { width: 28px; height: 28px; font-size: 12px; }
+            .timeline-title { font-size: 10px; }
+            .timeline-time { font-size: 8px; }
+            .timeline-detail-card { margin-top: 14px; padding: 12px 14px; }
+            .tdc-products { flex-wrap: wrap; gap: 8px; }
+            .tdc-product { min-width: calc(50% - 8px); }
+
+            /* Products strip */
+            .persona-products { padding: 12px 16px 16px; flex-wrap: wrap; gap: 8px; }
+            .persona-product { flex: 1 1 calc(50% - 8px); min-width: 120px; padding: 8px 10px; }
+            .persona-product img { width: 32px; height: 32px; }
+            .persona-product .pp-name { font-size: 11px; }
         }
     </style>
 </head>
